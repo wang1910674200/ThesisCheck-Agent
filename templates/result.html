@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>检查结果</title>
+    <style>
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; background-color: #f5f7fb; margin: 0; padding: 0; }
+        .container { width: 960px; margin: 40px auto; background: #ffffff; padding: 32px; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+        h1 { color: #1f2937; text-align: center; }
+        h2 { margin-top: 36px; color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; }
+        .summary { background: #f3f4f6; padding: 18px; border-radius: 10px; line-height: 1.8; color: #374151; }
+        .issue { background: #fafafa; border-left: 4px solid #2563eb; margin: 16px 0; padding: 16px 18px; border-radius: 8px; }
+        .issue-title { font-weight: bold; color: #1f2937; margin-bottom: 8px; }
+        .issue p { margin: 8px 0; color: #374151; line-height: 1.8; }
+        .empty { color: #6b7280; background: #f9fafb; padding: 16px; border-radius: 8px; }
+        .actions { margin-top: 32px; text-align: center; }
+        a.button { display: inline-block; background-color: #2563eb; color: white; text-decoration: none; padding: 12px 26px; border-radius: 8px; margin: 0 8px; }
+        a.button:hover { background-color: #1d4ed8; }
+        a.back { display: inline-block; color: #2563eb; text-decoration: none; margin-top: 20px; }
+        .original { background: #fff; padding: 10px; border-radius: 6px; border: 1px solid #e5e7eb; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>论文检查结果</h1>
+    <div class="summary">
+        <strong>文件名称：</strong>{{ filename }}<br>
+        <strong>格式类问题：</strong>{{ all_issues.format_issues|length }} 个<br>
+        <strong>错别字与语句类问题：</strong>{{ all_issues.typo_issues|length }} 个<br>
+        <strong>一致性类问题：</strong>{{ all_issues.consistency_issues|length }} 个
+    </div>
+    <h2>一、格式类问题</h2>
+    {% if all_issues.format_issues %}
+        {% for issue in all_issues.format_issues %}
+            <div class="issue">
+                <div class="issue-title">{{ loop.index }}. {{ issue.type }}</div>
+                <p><strong>位置：</strong>{{ issue.position }}</p>
+                <p><strong>原文：</strong></p><div class="original">{{ issue.original }}</div>
+                <p><strong>修改建议：</strong>{{ issue.suggestion }}</p>
+            </div>
+        {% endfor %}
+    {% else %}<div class="empty">未发现明显格式类问题。</div>{% endif %}
+    <h2>二、错别字与语句类问题</h2>
+    {% if all_issues.typo_issues %}
+        {% for issue in all_issues.typo_issues %}
+            <div class="issue">
+                <div class="issue-title">{{ loop.index }}. {{ issue.type }}</div>
+                <p><strong>位置：</strong>{{ issue.position }}</p>
+                <p><strong>原文：</strong></p><div class="original">{{ issue.original }}</div>
+                <p><strong>修改建议：</strong>{{ issue.suggestion }}</p>
+            </div>
+        {% endfor %}
+    {% else %}<div class="empty">未发现明显错别字或语句类问题。</div>{% endif %}
+    <h2>三、一致性类问题</h2>
+    {% if all_issues.consistency_issues %}
+        {% for issue in all_issues.consistency_issues %}
+            <div class="issue">
+                <div class="issue-title">{{ loop.index }}. {{ issue.type }}</div>
+                <p><strong>位置：</strong>{{ issue.position }}</p>
+                <p><strong>原文：</strong></p><div class="original">{{ issue.original }}</div>
+                <p><strong>修改建议：</strong>{{ issue.suggestion }}</p>
+            </div>
+        {% endfor %}
+    {% else %}<div class="empty">未发现明显一致性问题。</div>{% endif %}
+    <div class="actions">
+        <a class="button" href="/download/{{ report_file }}">下载 Markdown 检查报告</a><br>
+        <a class="back" href="/">返回首页</a>
+    </div>
+</div>
+</body>
+</html>

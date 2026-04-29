@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>毕业论文格式与错别字校验 Agent</title>
+    <style>
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; background-color: #f5f7fb; margin: 0; padding: 0; }
+        .container { width: 760px; margin: 60px auto; background: #ffffff; padding: 36px; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+        h1 { text-align: center; color: #1f2937; margin-bottom: 12px; }
+        .subtitle { text-align: center; color: #6b7280; margin-bottom: 32px; line-height: 1.8; }
+        .pain-point { background-color: #f3f4f6; border-left: 4px solid #2563eb; padding: 16px 20px; margin-bottom: 28px; color: #374151; line-height: 1.8; }
+        .upload-box { border: 2px dashed #9ca3af; border-radius: 12px; padding: 36px; text-align: center; background-color: #fafafa; }
+        input[type="file"] { margin: 20px 0; }
+        button { background-color: #2563eb; color: white; border: none; padding: 12px 28px; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        button:hover { background-color: #1d4ed8; }
+        .logic { margin-top: 32px; line-height: 1.8; color: #374151; }
+        .logic h2 { color: #1f2937; font-size: 20px; }
+        .logic ol { padding-left: 24px; }
+        .footer { margin-top: 32px; text-align: center; color: #9ca3af; font-size: 13px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>毕业论文格式与错别字校验 Agent</h1>
+    <div class="subtitle">面向毕业论文盲审前检查场景，支持 Word / PDF 文档上传，自动检测格式、错别字、标点和术语一致性问题。</div>
+    <div class="pain-point">
+        <strong>项目解决的核心痛点：</strong><br>
+        毕业论文提交前需要反复检查格式、图表编号、参考文献、错别字、标点符号和术语一致性。人工检查耗时长、容易遗漏细节。本系统通过多 Agent 协作方式，对论文进行自动化初筛，帮助作者在盲审前快速发现潜在问题。
+    </div>
+    <form action="/check" method="post" enctype="multipart/form-data">
+        <div class="upload-box">
+            <p>请选择需要检查的毕业论文文件</p>
+            <p>支持格式：.docx / .pdf</p>
+            <input type="file" name="file" required><br>
+            <button type="submit">开始检查</button>
+        </div>
+    </form>
+    <div class="logic">
+        <h2>核心逻辑流</h2>
+        <ol>
+            <li>文档解析 Agent：提取正文、标题、图注、表注和参考文献。</li>
+            <li>格式检查 Agent：检查图表编号、参考文献编号和标点混用问题。</li>
+            <li>错别字与语句检查 Agent：检查常见错别字、重复词和口语化表达。</li>
+            <li>一致性检查 Agent：检查术语混用、缩写大小写和图表编号重复。</li>
+            <li>报告生成 Agent：生成结构化 Markdown 检查报告。</li>
+        </ol>
+    </div>
+    <div class="footer">ThesisCheck-Agent | Python + Flask + Multi-Agent Workflow</div>
+</div>
+</body>
+</html>
